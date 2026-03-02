@@ -1,0 +1,94 @@
+import React from "react";
+import Title from "./Title";
+import { assets } from "../assets/assets";
+import { motion } from "framer-motion";
+
+const Testimonial = () => {
+  const testimonials = [
+    {
+      name: "Emma Rodriguez",
+      location: "Barcelona, Spain",
+      image: assets.testimonial_image_1,
+      testimonial:
+        "Booking a service through QuickFix was seamless. The professional arrived on time, did a fantastic job, and the whole process was smooth and stress-free. Highly recommended!",
+    },
+    {
+      name: "Aarav Mehta",
+      location: "Mumbai, India",
+      image: assets.testimonial_image_2,
+      testimonial:
+        "QuickFix made it so easy to find the right service provider. I booked a home cleaning, and the quality was top-notch. Will definitely use it again!",
+    },
+    {
+      name: "Sophia Nguyen",
+      location: "Melbourne, Australia",
+      image: assets.testimonial_image_1,
+      testimonial:
+        "I was amazed at how quick and professional the entire experience was. From booking to completion, QuickFix handled everything perfectly!",
+    },
+  ];
+
+  return (
+    <motion.div
+      className="py-28 px-6 md:px-16 lg:px-14 xl:px-44"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <Title
+        title="What our customers say"
+        subtitle="Hear how QuickFix is making service booking simple, fast, and reliable."
+      />
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-18">
+        {testimonials.map((testimonial, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: index * 0.08 }}
+            whileHover={{ y: -4 }}
+            className="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl"
+          >
+            <div className="flex items-center gap-3">
+              <img
+                className="w-12 h-12 rounded-full"
+                src={testimonial.image}
+                alt={testimonial.name}
+              />
+              <div>
+                <p className="font-playfair text-xl">
+                  {testimonial.name}
+                </p>
+                <p className="text-gray-500">
+                  {testimonial.location}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1 mt-4">
+              {Array(5)
+                .fill(0)
+                .map((_, i) => (
+                  <img
+                    key={i}
+                    src={assets.star_icon}
+                    alt="Star"
+                    className="w-4 h-4"
+                  />
+                ))}
+            </div>
+
+            <p className="text-gray-500 max-w-90 mt-4 font-light">
+              “{testimonial.testimonial}”
+            </p>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
+  );
+};
+
+export default Testimonial;
